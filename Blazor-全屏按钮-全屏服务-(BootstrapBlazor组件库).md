@@ -415,7 +415,17 @@ public partial class FullScreens
 }
 ```
 
+### 最终版本
+
+![](https://img2022.cnblogs.com/blog/1980213/202204/1980213-20220407051648833-934119122.jpg)
+
+![](https://img2022.cnblogs.com/blog/1980213/202204/1980213-20220407052320794-1960275027.gif)
+
+
 ## BootstrapBlazor提交组件简单步骤
+
+![](https://img2022.cnblogs.com/blog/1980213/202204/1980213-20220407052306590-1124457988.jpg)
+
 
 ### 示例文档
 
@@ -533,4 +543,4 @@ ASP.NET Core Blazor <https://docs.microsoft.com/zh-cn/aspnet/core/blazor/?view=a
 五分钟了解 Blazor <https://segmentfault.com/a/1190000040800253>
 Element.requestFullscreen()  <https://developer.mozilla.org/zh-CN/docs/Web/API/Element/requestFullScreen>
 Bootstrap 风格的 Blazor UI 组件库 <https://www.blazor.zone/index>
-!1821 feat(#I48WXD): add FullScreen component <https://gitee.com/LongbowEnterprise/BootstrapBlazor/commit/30caa995eba38e91d15b8a5465c6c9c738db068f> 
+!1821 feat(#I48WXD): add FullScreen component <https://gitee.com/LongbowEnterprise/BootstrapBlazor/commit/30caa995eba38e91d15b8a5465c6c9c738db068f>
