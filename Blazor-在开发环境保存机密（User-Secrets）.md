@@ -71,7 +71,7 @@ var movieApiKey = builder.Configuration["ApiKey"];
 
 ## 实际操作
 
-### 1. 新建两个工程n01UserSecrets,n01UserSecretsConsole. 将项目添加到解决方案中
+### 1. 新建工程n01UserSecrets. 将项目添加到解决方案中
 
 ```
 dotnet new blazorserver -o n01UserSecrets
