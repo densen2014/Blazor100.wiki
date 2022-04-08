@@ -135,6 +135,32 @@ Console.WriteLine(apiKey);
 ```
 ![QQ截图20220408023007](https://user-images.githubusercontent.com/8428709/162340591-4f02cc96-3c2c-401a-b14e-3cca4bcc5e5f.png)
 
+## .NET CLI
+
+* 启用机密存储
+```
+dotnet user-secrets init
+```
+* 设置机密
+```
+dotnet user-secrets set "Movies:ServiceApiKey" "12345"
+```
+在上述示例中，冒号表示 Movies 是具有 ServiceApiKey 属性的对象文字。
+
+* 列出机密
+```
+dotnet user-secrets list
+```
+
+* 删除单个机密
+```
+dotnet user-secrets remove "Movies:ConnectionString"
+```
+
+* 删除所有机密
+```
+dotnet user-secrets clear
+```
 
 ## 优先级
 
