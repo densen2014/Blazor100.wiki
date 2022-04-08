@@ -46,7 +46,16 @@ Linux/macOS 文件系统路径：
 
 ## 启用机密存储
 
-在 Visual Studio 2022 中，在解决方案资源管理器中右键单击该项目，然后从上下文菜单中选择“管理用户机密”。 该手势会将 UserSecretsId 元素（填充有 GUID）添加到项目文件中。
+在 Visual Studio 2022 中，在解决方案资源管理器中右键单击该项目，然后从上下文菜单中选择“管理用户机密”。 
+
+![QQ截图20220408020409](https://user-images.githubusercontent.com/8428709/162340552-7c441201-4b89-49b1-b266-ec6074269e6a.png)
+
+该操作会将 UserSecretsId 元素添加到项目文件的 PropertyGroup 中。 默认情况下，UserSecretsId 的内部文本是 GUID。 内部文本是任意的，但对于项目来说是唯一的。
+```
+<PropertyGroup>
+  <UserSecretsId>79a3edd0-2092-40a2-a04d-dcb46d5ca9ed</UserSecretsId>
+</PropertyGroup>
+```
 
 ## 在应用程序中使用用户机密
 
@@ -57,8 +66,75 @@ Microsoft.Extensions.Configuration.UserSecrets 并且builder.AddUserSecrets()。
 然后在Startup.cs文件中通过 Configuration 对象访问
 ```
 var builder = WebApplication.CreateBuilder(args);
-var movieApiKey = builder.Configuration["Movies:ServiceApiKey"];
+var movieApiKey = builder.Configuration["ApiKey"];
 ```
+
+## 实际操作
+
+### 1. 新建两个工程n01UserSecrets,n01UserSecretsConsole. 将项目添加到解决方案中
+
+```
+dotnet new blazorserver -o n01UserSecrets
+dotnet sln add n01UserSecrets/n01UserSecrets.csproj
+```
+
+### 2. 在解决方案资源管理器中右键单击`n01UserSecrets`项目，然后从上下文菜单中选择“管理用户机密”。
+打开的文件内容替换为
+
+```
+{
+   "ApiKey": "12345" 
+}
+```
+
+### 3. Program.cs 文件使用
+```
+var movieApiKey = builder.Configuration["ApiKey"];
+Console.WriteLine(movieApiKey);
+```
+![QQ截图20220408021506](https://user-images.githubusercontent.com/8428709/162340576-87cfdbb5-6919-4c22-8355-c872c6aeea4b.png)
+
+### 4. Razor 页面使用
+```
+Key is @apiKey
+
+@code{
+    [Inject] IConfiguration? config { get; set; }
+
+    string? apiKey { get => config!["ApiKey"]; } 
+}
+```
+![QQ截图20220408023411](https://user-images.githubusercontent.com/8428709/162340688-328cd0fa-8eed-40b0-8df3-79c90d7dd313.png)
+
+
+### 5. 不同项目共享机密存储文件
+
+以控制台为例
+```
+dotnet new console -o n01UserSecretsConsole
+dotnet sln add n01UserSecretsConsole/n01UserSecretsConsole.csproj
+```
+#### 5.1. 在解决方案资源管理器中右键单击`n01UserSecretsConsole`项目，然后从上下文菜单中选择“管理用户机密”。
+#### 5.2. 双击项目`n01UserSecrets`,打开项目配置,找到UserSecretsId一行,整行复制
+```
+<UserSecretsId>979b4b67-add4-46bb-80c6-49dab268ca91</UserSecretsId>
+```
+#### 5.3. 在解决方案资源管理器中右键单击`n01UserSecretsConsole`项目，然后从上下文菜单中选择“管理用户机密”。
+#### 5.4. 双击项目`n01UserSecretsConsole`,找到UserSecretsId一行,替换为复制的内容
+```
+<UserSecretsId>979b4b67-add4-46bb-80c6-49dab268ca91</UserSecretsId>
+```
+#### 5.5. Program.cs 文件测试效果
+```
+using Microsoft.Extensions.Configuration;  
+IConfiguration? Config;
+
+Config = new ConfigurationBuilder().AddUserSecrets<Program>().Build();
+var apiKey = Config["ApiKey"];
+Console.WriteLine(apiKey);
+```
+![QQ截图20220408023007](https://user-images.githubusercontent.com/8428709/162340591-4f02cc96-3c2c-401a-b14e-3cca4bcc5e5f.png)
+
 
 ## 优先级
 
