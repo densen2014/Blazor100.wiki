@@ -1,4 +1,4 @@
-### 本文主要解决两个问题
+## 本文主要解决两个问题
 
 * C# Winform高DPI字体模糊.
 * 高DPI下(缩放>100%), UI设计器一直提示缩放到100%, 如果不重启到100%,设计的控件会乱飞.
@@ -6,7 +6,7 @@
 ![QQ截图20220413234355](https://user-images.githubusercontent.com/8428709/163275524-9bc8e8a8-68bc-44d2-adb8-15cdcdda00bb.png)
 ![QQ截图20220413234045](https://user-images.githubusercontent.com/8428709/163275119-f763b05e-8e3b-41b9-b8e6-ef4423e75be6.png)
 
-### 建立测试程序
+## 建立测试程序
 
 1. 新建.Net Windows窗体应用 (Winform)工程
 
@@ -65,7 +65,7 @@ namespace WinFormsApp1
 
 ![7](https://user-images.githubusercontent.com/8428709/163266645-90c8ca51-0a2d-4fe9-ac4f-40101042f181.png)
 
-### 正式开始
+## 正式开始
 
 1. 右键工程,添加应用程序清单 `app.manifest`, 文件名用默认,修改
 
@@ -158,5 +158,16 @@ public Form1()
 
 **完美!双倍的快乐!**
 
-### 总结
+## 总结
+
+* 新建.Net Windows窗体应用 (Winform)工程 [.Net6.0]
+* 添加应用程序清单 `app.manifest`, 打开感知 DPI
+* `TargetFrameworks` 改为双目标框架 `<TargetFrameworks>net6.0-windows;net461;</TargetFrameworks>`
+* `Program.cs`注释掉 `ApplicationConfiguration.Initialize();`
+
+### 老工程也可以通过编辑projet文件升级到这种新工程格式,支持本文说的功能, 需要继续出教程的请在评论区留言, 这几天都在度假中, 今天就写到这里了. 下回见!
+
+### 配套DEMO
+
+<https://github.com/densen2014/WinformHighDPICompatibleProgram>
 
