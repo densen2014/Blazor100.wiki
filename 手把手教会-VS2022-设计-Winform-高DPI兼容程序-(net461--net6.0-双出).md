@@ -65,19 +65,98 @@ namespace WinFormsApp1
 
 ![7](https://user-images.githubusercontent.com/8428709/163266645-90c8ca51-0a2d-4fe9-ac4f-40101042f181.png)
 
-### 改为双目标框架: net6.0 + net461
+### 正式开始
 
-1. 双击工程, `TargetFrameworks` 改为双目标框架 `<TargetFrameworks>net6.0-windows;net461;</TargetFrameworks>` , 保存后提示重载工程
-
-![8](https://user-images.githubusercontent.com/8428709/163266640-4e92d2d6-79e9-45ef-864b-724e1f90e5be.png)
-
-2. 右键工程,添加应用程序清单 `app.manifest`, 文件名用默认,修改
-
-
+1. 右键工程,添加应用程序清单 `app.manifest`, 文件名用默认,修改
 
 ![QQ截图20220413234934](https://user-images.githubusercontent.com/8428709/163276209-58e8968d-28ac-4405-9d3d-13bdc6915f2b.png)
 
-2. 报错无效的 nullable 值: C# 7.3 的“Enable”。请使用语言版本 8.0 或更高版本。删除`<Nullable>enable</Nullable>`
+取消这段的注释,打开感知 DPI
+```
+	<application xmlns="urn:schemas-microsoft-com:asm.v3">
+		<windowsSettings>
+			<dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true</dpiAware>
+			<longPathAware xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">true</longPathAware>
+		</windowsSettings>
+	</application>
+```
+
+2. 双击工程名称, 编辑配置文件,
+
+`TargetFrameworks` 改为双目标框架 `<TargetFrameworks>net6.0-windows;net461;</TargetFrameworks>` , 保存后提示重载工程 , 最好是关闭vs再打开一次.
+
+完整文件如下
+```
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFrameworks>net6.0-windows;net461;</TargetFrameworks>
+		<UseWindowsForms>true</UseWindowsForms>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<ApplicationVisualStyles>true</ApplicationVisualStyles>
+		<ApplicationUseCompatibleTextRendering>false</ApplicationUseCompatibleTextRendering>
+		<ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Update="Properties\Resources.Designer.cs">
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>Resources.resx</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Update="Properties\Resources.resx">
+			<Generator>ResXFileCodeGenerator</Generator>
+			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+	</ItemGroup>
+</Project>
+```
+
+3. 如果提示找不到控件, 在 Form1.Designer.cs 和 Form1.cs 添加
+
+```
+using System;
+using System.Windows.Forms;
+```
+
+4. `Program.cs`注释掉 `ApplicationConfiguration.Initialize();`
+
+5. 运行选择 `net461`
+
+_备注:我的屏幕是 2800 x 1800 ,缩放 175%_
+
+![QQ截图20220414002554](https://user-images.githubusercontent.com/8428709/163280230-fa0c85ca-8684-498c-b456-ee1fc36c0a90.png)
+
+果然, 显示尺寸不对
+
+![QQ截图20220414002450](https://user-images.githubusercontent.com/8428709/163280144-76d3c1bb-4010-4c58-b3c8-a7d24fe603b2.png)
 
 
-3. Form1.Designer.cs 添加
+6. Form1.cs 添加 'AutoScaleMode = AutoScaleMode.Dpi;'
+
+```
+public Form1()
+{
+    AutoScaleMode = AutoScaleMode.Dpi; //添加这句,要在'InitializeComponent();'上方
+    InitializeComponent();
+}
+```
+
+再次运行
+
+![QQ截图20220414002857](https://user-images.githubusercontent.com/8428709/163280527-4ecc6a95-e12e-4a75-97e7-e1cd2faa7c90.png)
+
+**完美!**
+
+7. 双击编辑窗体,没有提示100%缩放, 添加标准菜单和DataGridView测试
+
+![QQ截图20220414003217](https://user-images.githubusercontent.com/8428709/163280909-0494bf3b-e5a7-4503-b42c-d8187320a7a9.png)
+
+**完美!双倍的快乐!**
+
+### 总结
+
