@@ -172,3 +172,6 @@ public Form1()
 <https://github.com/densen2014/WinformHighDPICompatibleProgram>
 
 <https://gitee.com/alexchow/WinformHighDPICompatibleProgram>
+
+原文链接
+<https://www.cnblogs.com/densen2014/p/16142939.html>
